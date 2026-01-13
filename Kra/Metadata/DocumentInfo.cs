@@ -24,34 +24,36 @@ public sealed class DocumentInfo
                     "http://www.calligra.org/DTD/document-info-1.1.dtd",
                     null
                 ),
-                new XElement("document-info" + Ns,
-                    new XElement("about",
-                        new XElement("title", About.Title),
-                        new XElement("description", About.Description),
-                        new XElement("subject", About.Subject),
-                        new XElement("abstract", $"<![CDATA[{About.Abstract}]]>"),
-                        new XElement("keyword", About.Keyword),
-                        new XElement("initial-creator", About.InitialCreator),
-                        new XElement("editing-cycles", About.EditingCycles),
-                        new XElement("editing-time", About.EditingTime),
-                        new XElement("date", About.Date.ToString("s")),
-                        new XElement("creation-date", About.CreationDate.ToString("s")),
-                        new XElement("language", About.Language),
-                        new XElement("license", About.License)
+                new XElement(
+                    Ns + "document-info",
+                    // new XAttribute(XNamespace.Xmlns + "", Ns),
+                    new XElement(Ns + "about",
+                        new XElement(Ns + "title", About.Title),
+                        new XElement(Ns + "description", About.Description),
+                        new XElement(Ns + "subject", About.Subject),
+                        new XElement(Ns + "abstract", new XCData(About.Abstract)),
+                        new XElement(Ns + "keyword", About.Keyword),
+                        new XElement(Ns + "initial-creator", About.InitialCreator),
+                        new XElement(Ns + "editing-cycles", About.EditingCycles),
+                        new XElement(Ns + "editing-time", About.EditingTime),
+                        new XElement(Ns + "date", About.Date.ToString("s")),
+                        new XElement(Ns + "creation-date", About.CreationDate.ToString("s")),
+                        new XElement(Ns + "language", About.Language),
+                        new XElement(Ns + "license", About.License)
                     ),
-                    new XElement("creator",
-                        new XElement("full-name", Author.FullName),
-                        new XElement("creator-first-name", Author.CreatorFirstName),
-                        new XElement("creator-last-name", Author.CreatorLastName),
-                        new XElement("initial", Author.Initial),
-                        new XElement("author-title", Author.AuthorTitle),
-                        new XElement("position", Author.Position),
-                        new XElement("company", Author.Company)
+                    new XElement(Ns + "author",
+                        new XElement(Ns + "full-name", Author.FullName),
+                        new XElement(Ns + "creator-first-name", Author.CreatorFirstName),
+                        new XElement(Ns + "creator-last-name", Author.CreatorLastName),
+                        new XElement(Ns + "initial", Author.Initial),
+                        new XElement(Ns + "author-title", Author.AuthorTitle),
+                        new XElement(Ns + "position", Author.Position),
+                        new XElement(Ns + "company", Author.Company)
                     )
                 )
             );
 
-        return doc.ToString(SaveOptions.DisableFormatting);
+        return doc.ToString(SaveOptions.None);
     }
 }
 
